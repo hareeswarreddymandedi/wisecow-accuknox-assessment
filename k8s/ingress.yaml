@@ -3,16 +3,16 @@ kind: Ingress
 metadata:
   name: wisecow-ingress
   annotations:
-    cert-manager.io/issuer: "wisecow-selfsigned-issuer"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
 spec:
   ingressClassName: nginx
   tls:
     - hosts:
-        - wisecow.3.107.75.168.nip.io
+        - wisecow.3.107.75.168.sslip.io
       secretName: wisecow-tls-secret
   rules:
-    - host: wisecow.3.107.75.168.nip.io
+    - host: wisecow.3.107.75.168.sslip.io
       http:
         paths:
           - path: /

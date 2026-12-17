@@ -1,6 +1,14 @@
 apiVersion: cert-manager.io/v1
-kind: Issuer
+kind: ClusterIssuer
 metadata:
-  name: wisecow-selfsigned-issuer
+  name: letsencrypt-prod
 spec:
-  selfSigned: {}
+  acme:
+    email: hareeswarreddymandedi@gmail.com
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-prod-key
+    solvers:
+      - http01:
+          ingress:
+            class: nginx
