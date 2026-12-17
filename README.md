@@ -1,28 +1,22 @@
-# Cow wisdom web server
+# AccuKnox DevOps Trainee Practical Assessment
 
-## Prerequisites
+## Problem Statement 1: Wisecow on Kubernetes with CI/CD & TLS
 
-```
-sudo apt install fortune-mod cowsay -y
-```
+- **Containerization (`Dockerfile`):** Built on `debian:bookworm-slim` with `fortune-mod`, `fortunes-min`, `cowsay`, and `netcat-openbsd`, `/usr/games` in `PATH`, running as a non-root user (`wisecow`, UID 10001) on port `4499`.
+- **Kubernetes Manifests (`k8s/`):**
+  - `deployment.yaml`: 2 replicas with CPU/memory requests & limits and TCP readiness/liveness probes.
+  - `service.yaml`: `ClusterIP` service exposing port `80 -> 4499`.
+  - `issuer.yaml` & `ingress.yaml` (**TLS Challenge Goal**): NGINX Ingress Controller + `cert-manager` issuing TLS certificates and enforcing HTTPS redirects (`force-ssl-redirect: "true"`).
+- **CI/CD Pipeline (`.github/workflows/ci-cd.yml`):**
+  - **CI (`build-and-push`):** Automatically builds and pushes the Docker image tagged with `:latest` and `:<commit-sha>` to Docker Hub on every push to `main`.
+  - **CD (`deploy` - Challenge Goal):** Connects to the Kubernetes cluster via `KUBE_CONFIG_DATA`, applies manifests, updates the deployment image to the new commit SHA, and verifies rollout status.
 
-## How to use?
+## Problem Statement 2: Automation Scripts (`scripts/`)
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
-
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
-
-# Problem Statement
-Deploy the wisecow application as a k8s app
-
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
-
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+1. **System Health Monitoring Script (`scripts/system_health_monitor.sh`):**
+   - Monitors CPU, memory, root disk usage, and running process count against configurable thresholds (default `80%` / `300` processes).
+   - Logs timestamped metrics and alerts to both stdout and `system_health.log`, printing the top 5 CPU processes on breach.
+   - Usage: `./scripts/system_health_monitor.sh`
+2. **Application Health Checker (`scripts/app_health_checker.py`):**
+   - Checks application availability via HTTP status codes (`2xx`/`3xx` = `UP`, errors/timeouts = `DOWN`) with latency measurement, retries, and optional `--insecure` for self-signed TLS endpoints.
+   - Usage: `python3 scripts/app_health_checker.py https://<your-endpoint> --insecure`
