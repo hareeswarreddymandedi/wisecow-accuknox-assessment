@@ -29,3 +29,15 @@ Provisions the AWS EC2 host (`t3.small`, Ubuntu 24.04 LTS, 20 GiB `gp3`), Securi
     terraform init
     terraform plan
     terraform apply
+**Proof of Deployment**
+
+1. Live Wisecow App over HTTPS (Let's Encrypt TLS)
+
+<img width="683" height="359" alt="image" src="https://github.com/user-attachments/assets/137e2960-d431-45ca-a089-877bd9e14bfd" />
+
+2. GitHub Actions CI/CD Pipeline
+
+<img width="683" height="360" alt="image" src="https://github.com/user-attachments/assets/db242dc0-225b-4375-942d-ce44bff2f83c" />
+
+
+
