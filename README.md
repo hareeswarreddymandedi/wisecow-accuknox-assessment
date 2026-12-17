@@ -20,3 +20,12 @@
 2. **Application Health Checker (`scripts/app_health_checker.py`):**
    - Checks application availability via HTTP status codes (`2xx`/`3xx` = `UP`, errors/timeouts = `DOWN`) with latency measurement, retries, and optional `--insecure` for self-signed TLS endpoints.
    - Usage: `python3 scripts/app_health_checker.py https://<your-endpoint> --insecure`
+
+## Infrastructure as Code (`terraform/`)
+
+Provisions the AWS EC2 host (`t3.small`, Ubuntu 24.04 LTS, 20 GiB `gp3`), Security Group (ports `22`, `80`, `443`, `6443`), and bootstraps Docker, `k3s`, NGINX Ingress Controller, and `cert-manager` automatically via `user_data`.
+
+    cd terraform
+    terraform init
+    terraform plan
+    terraform apply
